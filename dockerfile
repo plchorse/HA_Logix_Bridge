@@ -1,10 +1,11 @@
-ARG BUILD_FROM="ghcr.io/home-assistant/amd64-base-python:3.12-alpine3.20"
+ARG BUILD_FROM
 FROM $BUILD_FROM
 
-RUN apk add --no-cache python3 py3-pip \
-    && pip3 install --no-cache-dir --break-system-packages pylogix paho-mqtt
+RUN pip3 install --no-cache-dir --break-system-packages pylogix paho-mqtt
 
 COPY abmqtt.py /abmqtt.py
+COPY translations/en.yaml /translations/en.yaml
+COPY config.yaml /config.yaml
 COPY run.sh /run.sh
 RUN chmod a+x /run.sh
 
