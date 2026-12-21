@@ -1,0 +1,83 @@
+configuration:
+  plcip:
+    name: PLC IP Address
+    description: IPv4 address of the Allen-Bradley CompactLogix or ControlLogix controller (for example, 192.168.0.50).
+  broker:
+    name: MQTT Broker Host
+    description: Hostname or IP address of your MQTT broker (use core-mosquitto if running the official Mosquitto add-on).
+  port:
+    name: MQTT Broker Port
+    description: TCP port for the MQTT broker (default is 1883).
+  username:
+    name: MQTT Username
+    description: Username used to authenticate with the MQTT broker.
+  password:
+    name: MQTT Password
+    description: Password used to authenticate with the MQTT broker.
+  discovery_topic:
+    name: MQTT Discovery Prefix
+    description: Root topic prefix Home Assistant listens to for MQTT discovery (default is homeassistant).
+  discovery_suffix:
+    name: Discovery Node ID
+    description: Unique node folder name used inside the discovery topic path.
+  discovery_id:
+    name: Device Identifier
+    description: Unique device ID used to group all tags under one Python PLC Bridge device in Home Assistant.
+  refresh_ms:
+    name: Polling Interval (ms)
+    description: How often the bridge reads tag values from the PLC in milliseconds (for example, 1000 for 1 second).
+  debug:
+    name: Enable Debug Logging
+    description: Print verbose PLC read/write responses and incoming MQTT messages to the add-on log.
+  tags:
+    name: PLC Tags
+    description: List of Allen-Bradley tags to expose to Home Assistant via MQTT discovery.
+    fields:
+      tagname:
+        name: PLC Tag Name
+        description: Exact tag name in the controller (for example, Program:MainProgram.Speed_SP or Batch_Code or DINTS[2].30).
+      tagtype:
+        name: PLC Data Type
+        description: Logix data type (BOOL, DINT, REAL, STRING). Use the data type of the primitive that the tag refers to. For example, DINTS[2].30 is BOOL
+      mqtt_name:
+        name: Home Assistant Entity Name
+        description: Friendly display name shown in the Home Assistant dashboard.
+      state_topic:
+        name: Base MQTT Topic
+        description: Base topic path for this tag (/state, /cmd, and /availability are appended automatically).
+      unit_of_measurement:
+        name: Unit of Measurement
+        description: Optional unit symbol displayed next to numeric values (for example, °F, PSI, RPM, or %). Leave blank if none.
+      device_class:
+        name: Device Class
+        description: Optional Home Assistant device class (for example, temperature, power, or running). Use none if not applicable.
+      state_class:
+        name: State Class
+        description: Optional Home Assistant state class for long-term statistics (for example, measurement or total_increasing).
+      unique_id:
+        name: Unique Entity ID
+        description: Unique identifier for the entity in Home Assistant (must not contain spaces).
+      platform:
+        name: Home Assistant Platform
+        description: Entity type to create in Home Assistant (sensor, binary_sensor, switch, button, number, or text).
+      readonly:
+        name: Read-Only
+        description: Enable to prevent Home Assistant from writing values back to this PLC tag.
+      step:
+        name: Number Step Increment
+        description: Step size for number inputs (automatically forced to 1 for DINT tags).
+      behavior:
+        name: Button Behavior
+        description: Action performed when a button entity is pressed (on, off, or toggle).
+      qos:
+        name: QOS
+        description: sets the QOS level of the entity
+      mode:
+        name: Mode
+        description: sets or forces the display mode for Number integration (box slider or auto)
+      min:
+        name: Min
+        description: min for number integration
+      max:
+        name: Max
+        description: max for number integration
