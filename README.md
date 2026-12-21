@@ -1,6 +1,9 @@
 # HA_Logix_Bridge
 Connect Homeassistant to Allen-Bradley Control Logix / Compact Logix PLCs using Python and MQTT
 
+[![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fplchorse%2FHA_Logix_Bridge)
+
+
 Uses Pylogix and Paho-Mqtt over python to allow Homeassistant sensor, binary_sensor, switch, button, number, or text platforms to bridge HomeAssistant to a real automation platform (AB Control/Compact Logix PLC)
 works automatically with MQTT discovery and Yaml config. 
 
