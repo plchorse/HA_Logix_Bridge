@@ -1,0 +1,8 @@
+name: "PLC to HA Bridge"
+version: "1.0.0"
+slug: "HA_Logix_Bridge"
+description: "Bridges Rockwell PLC tags to MQTT using pylogix"
+arch:
+  - amd64
+  - aarch64
+image: "ghcr.io/plchorse/{arch}-addon-ha-logix-bridge"
